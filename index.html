@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histoire – 1944/1950</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5edd8;
+    --aged: #e8d9bb;
+    --sepia: #b5924c;
+    --dark-sepia: #7a5c28;
+    --red: #8b1a1a;
+    --olive: #4a5c2a;
+    --cream: #fdf6e3;
+    --shadow: rgba(26,18,8,0.18);
+    --correct: #2d6a2d;
+    --wrong: #8b1a1a;
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘Source Serif 4’, Georgia, serif;
+background-color: var(–ink);
+color: var(–ink);
+min-height: 100vh;
+background-image:
+repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(181,146,76,0.06) 28px, rgba(181,146,76,0.06) 29px),
+radial-gradient(ellipse at 20% 50%, rgba(122,92,40,0.15) 0%, transparent 60%),
+radial-gradient(ellipse at 80% 20%, rgba(139,26,26,0.08) 0%, transparent 50%);
+background-color: #0e0c08;
+}
+
+/* ─── PAGES ─── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ─── HOME PAGE ─── */
+#page-home {
+background: linear-gradient(160deg, #1a1208 0%, #0e0c08 40%, #1a1208 100%);
+padding: 0 0 60px;
+}
+
+.hero {
+text-align: center;
+padding: 60px 20px 40px;
+border-bottom: 1px solid rgba(181,146,76,0.3);
+position: relative;
+}
+.hero::before {
+content: ‘✦ ✦ ✦’;
+display: block;
+color: var(–sepia);
+font-size: 12px;
+letter-spacing: 8px;
+margin-bottom: 24px;
+opacity: 0.6;
+}
+.hero-eyebrow {
+font-family: ‘Source Serif 4’, serif;
+font-size: 11px;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(–sepia);
+margin-bottom: 16px;
+opacity: 0.8;
+}
+.hero-title {
+font-family: ‘Playfair Display’, Georgia, serif;
+font-size: clamp(38px, 8vw, 82px);
+font-weight: 900;
+color: var(–parchment);
+line-height: 1.05;
+text-shadow: 0 4px 30px rgba(181,146,76,0.3);
+}
+.hero-title span { color: var(–sepia); font-style: italic; }
+.hero-subtitle {
+font-family: ‘Playfair Display’, serif;
+font-style: italic;
+font-size: 18px;
+color: var(–aged);
+margin-top: 14px;
+opacity: 0.75;
+}
+.hero-divider {
+width: 120px;
+height: 1px;
+background: linear-gradient(90deg, transparent, var(–sepia), transparent);
+margin: 28px auto 0;
+}
+
+/* ─── SYNTHESIS ─── */
+.synthesis-wrap {
+max-width: 860px;
+margin: 0 auto;
+padding: 50px 24px 0;
+}
+.section-label {
+font-family: ‘Source Serif 4’, serif;
+font-size: 10px;
+letter-spacing: 5px;
+text-transform: uppercase;
+color: var(–sepia);
+margin-bottom: 28px;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.section-label::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, var(–sepia), transparent);
+opacity: 0.4;
+}
+
+.synth-block {
+background: linear-gradient(135deg, rgba(245,237,216,0.06) 0%, rgba(232,217,187,0.03) 100%);
+border: 1px solid rgba(181,146,76,0.2);
+border-radius: 2px;
+padding: 28px 32px;
+margin-bottom: 20px;
+position: relative;
+}
+.synth-block::before {
+content: ‘’;
+position: absolute;
+left: 0; top: 0; bottom: 0;
+width: 3px;
+background: linear-gradient(180deg, var(–sepia), var(–dark-sepia));
+border-radius: 2px 0 0 2px;
+}
+.synth-block h3 {
+font-family: ‘Playfair Display’, serif;
+font-size: 16px;
+font-weight: 700;
+color: var(–sepia);
+margin-bottom: 14px;
+letter-spacing: 0.5px;
+}
+.synth-block p, .synth-block li {
+font-size: 14px;
+line-height: 1.8;
+color: rgba(245,237,216,0.82);
+}
+.synth-block ul { padding-left: 20px; margin-top: 8px; }
+.synth-block li { margin-bottom: 6px; }
+.synth-block strong { color: var(–parchment); font-weight: 600; }
+
+/* ─── MODE SELECTOR ─── */
+.modes-section {
+max-width: 860px;
+margin: 50px auto 0;
+padding: 0 24px;
+}
+.modes-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 18px;
+margin-top: 10px;
+}
+.mode-card {
+background: rgba(245,237,216,0.04);
+border: 1px solid rgba(181,146,76,0.25);
+border-radius: 3px;
+padding: 30px 24px;
+cursor: pointer;
+transition: all 0.25s ease;
+position: relative;
+overflow: hidden;
+text-align: center;
+}
+.mode-card::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(181,146,76,0.08), transparent);
+opacity: 0;
+transition: opacity 0.25s;
+}
+.mode-card:hover { border-color: var(–sepia); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+.mode-card:hover::after { opacity: 1; }
+.mode-icon { font-size: 32px; margin-bottom: 14px; display: block; }
+.mode-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 18px;
+font-weight: 700;
+color: var(–parchment);
+margin-bottom: 10px;
+}
+.mode-desc { font-size: 13px; color: rgba(245,237,216,0.55); line-height: 1.6; }
+.mode-btn {
+display: inline-block;
+margin-top: 18px;
+padding: 9px 22px;
+background: transparent;
+border: 1px solid var(–sepia);
+color: var(–sepia);
+font-family: ‘Source Serif 4’, serif;
+font-size: 12px;
+letter-spacing: 2px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+border-radius: 1px;
+}
+.mode-btn:hover { background: var(–sepia); color: var(–ink); }
+
+/* ─── INNER PAGES ─── */
+.inner-page {
+background: linear-gradient(160deg, #1a1208 0%, #0e0c08 100%);
+min-height: 100vh;
+padding: 40px 20px 60px;
+}
+.inner-header {
+max-width: 720px;
+margin: 0 auto 40px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+border-bottom: 1px solid rgba(181,146,76,0.2);
+padding-bottom: 20px;
+}
+.back-btn {
+font-family: ‘Source Serif 4’, serif;
+font-size: 12px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–sepia);
+background: none;
+border: 1px solid rgba(181,146,76,0.35);
+padding: 8px 16px;
+cursor: pointer;
+transition: all 0.2s;
+border-radius: 1px;
+}
+.back-btn:hover { background: rgba(181,146,76,0.1); }
+.inner-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 22px;
+color: var(–parchment);
+font-style: italic;
+}
+.progress-info {
+font-size: 12px;
+color: rgba(245,237,216,0.4);
+letter-spacing: 1px;
+}
+
+.content-box {
+max-width: 720px;
+margin: 0 auto;
+}
+
+/* ─── FLASHCARD ─── */
+.card-counter {
+text-align: center;
+font-size: 12px;
+letter-spacing: 3px;
+color: var(–sepia);
+opacity: 0.7;
+margin-bottom: 24px;
+text-transform: uppercase;
+}
+.flashcard-wrap {
+perspective: 1200px;
+height: 280px;
+margin-bottom: 30px;
+cursor: pointer;
+}
+.flashcard {
+width: 100%;
+height: 100%;
+position: relative;
+transform-style: preserve-3d;
+transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.card-face {
+position: absolute;
+inset: 0;
+backface-visibility: hidden;
+border: 1px solid rgba(181,146,76,0.3);
+border-radius: 3px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 36px;
+text-align: center;
+}
+.card-front {
+background: linear-gradient(135deg, rgba(245,237,216,0.07) 0%, rgba(181,146,76,0.04) 100%);
+}
+.card-back {
+background: linear-gradient(135deg, rgba(74,92,42,0.15) 0%, rgba(42,62,22,0.1) 100%);
+border-color: rgba(74,92,42,0.4);
+transform: rotateY(180deg);
+}
+.card-label {
+font-size: 10px;
+letter-spacing: 4px;
+text-transform: uppercase;
+color: var(–sepia);
+opacity: 0.6;
+margin-bottom: 16px;
+}
+.card-back .card-label { color: #7ab87a; }
+.card-text {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(15px, 3vw, 19px);
+color: var(–parchment);
+line-height: 1.6;
+}
+.card-hint {
+margin-top: 20px;
+font-size: 11px;
+color: rgba(245,237,216,0.3);
+letter-spacing: 1px;
+}
+.fc-nav {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 16px;
+}
+.nav-btn {
+background: transparent;
+border: 1px solid rgba(181,146,76,0.35);
+color: var(–sepia);
+padding: 10px 28px;
+font-family: ‘Source Serif 4’, serif;
+font-size: 12px;
+letter-spacing: 2px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+border-radius: 1px;
+}
+.nav-btn:hover { background: rgba(181,146,76,0.12); }
+.nav-btn:disabled { opacity: 0.25; cursor: default; }
+.nav-btn.primary { background: var(–sepia); color: var(–ink); border-color: var(–sepia); }
+.nav-btn.primary:hover { background: var(–dark-sepia); }
+
+/* ─── WRITTEN MODE ─── */
+.setup-box {
+background: rgba(245,237,216,0.04);
+border: 1px solid rgba(181,146,76,0.2);
+border-radius: 3px;
+padding: 36px;
+text-align: center;
+}
+.setup-box h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 26px;
+color: var(–parchment);
+margin-bottom: 12px;
+}
+.setup-box p { font-size: 14px; color: rgba(245,237,216,0.6); margin-bottom: 28px; line-height: 1.7; }
+.choice-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.choice-btn {
+background: transparent;
+border: 1px solid rgba(181,146,76,0.4);
+color: var(–parchment);
+padding: 14px 28px;
+font-family: ‘Playfair Display’, serif;
+font-size: 15px;
+cursor: pointer;
+transition: all 0.2s;
+border-radius: 2px;
+min-width: 200px;
+}
+.choice-btn:hover, .choice-btn.selected { background: rgba(181,146,76,0.12); border-color: var(–sepia); color: var(–sepia); }
+.start-btn {
+margin-top: 24px;
+display: inline-block;
+background: var(–sepia);
+color: var(–ink);
+border: none;
+padding: 14px 40px;
+font-family: ‘Source Serif 4’, serif;
+font-size: 13px;
+letter-spacing: 3px;
+text-transform: uppercase;
+cursor: pointer;
+border-radius: 1px;
+transition: all 0.2s;
+}
+.start-btn:hover { background: var(–dark-sepia); }
+.start-btn:disabled { opacity: 0.3; cursor: default; }
+
+.question-block {
+background: rgba(245,237,216,0.04);
+border: 1px solid rgba(181,146,76,0.2);
+border-radius: 3px;
+padding: 32px;
+margin-bottom: 20px;
+}
+.q-number {
+font-size: 10px;
+letter-spacing: 4px;
+color: var(–sepia);
+opacity: 0.6;
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+.q-text {
+font-family: ‘Playfair Display’, serif;
+font-size: 18px;
+color: var(–parchment);
+margin-bottom: 20px;
+line-height: 1.5;
+}
+.answer-input {
+width: 100%;
+background: rgba(245,237,216,0.06);
+border: 1px solid rgba(181,146,76,0.25);
+border-radius: 2px;
+padding: 14px 18px;
+color: var(–parchment);
+font-family: ‘Source Serif 4’, serif;
+font-size: 15px;
+outline: none;
+transition: border-color 0.2s;
+resize: vertical;
+min-height: 80px;
+}
+.answer-input:focus { border-color: var(–sepia); }
+.feedback-box {
+margin-top: 14px;
+padding: 14px 18px;
+border-radius: 2px;
+font-size: 14px;
+line-height: 1.6;
+display: none;
+}
+.feedback-box.correct { background: rgba(45,106,45,0.15); border: 1px solid rgba(45,106,45,0.4); color: #7ab87a; }
+.feedback-box.wrong { background: rgba(139,26,26,0.12); border: 1px solid rgba(139,26,26,0.35); color: #d47070; }
+.feedback-box.show { display: block; }
+
+.submit-answer-btn {
+margin-top: 14px;
+background: transparent;
+border: 1px solid var(–sepia);
+color: var(–sepia);
+padding: 10px 24px;
+font-family: ‘Source Serif 4’, serif;
+font-size: 12px;
+letter-spacing: 2px;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.2s;
+border-radius: 1px;
+}
+.submit-answer-btn:hover { background: rgba(181,146,76,0.12); }
+
+/* ─── QCM ─── */
+.qcm-options { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+.qcm-option {
+background: rgba(245,237,216,0.04);
+border: 1px solid rgba(181,146,76,0.2);
+border-radius: 2px;
+padding: 14px 18px;
+cursor: pointer;
+transition: all 0.2s;
+color: rgba(245,237,216,0.8);
+font-size: 14px;
+text-align: left;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.qcm-option:hover { border-color: var(–sepia); background: rgba(181,146,76,0.07); }
+.qcm-option.selected-correct { background: rgba(45,106,45,0.15); border-color: rgba(45,106,45,0.5); color: #7ab87a; }
+.qcm-option.selected-wrong { background: rgba(139,26,26,0.12); border-color: rgba(139,26,26,0.4); color: #d47070; }
+.qcm-option.reveal-correct { background: rgba(45,106,45,0.1); border-color: rgba(45,106,45,0.4); color: #7ab87a; }
+.qcm-option.disabled { pointer-events: none; opacity: 0.6; }
+.opt-letter {
+font-family: ‘Playfair Display’, serif;
+font-size: 14px;
+font-weight: 700;
+color: var(–sepia);
+min-width: 20px;
+}
+
+/* ─── RECAP / SCORE ─── */
+.recap-box {
+background: rgba(245,237,216,0.04);
+border: 1px solid rgba(181,146,76,0.2);
+border-radius: 3px;
+padding: 36px;
+text-align: center;
+}
+.score-display {
+font-family: ‘Playfair Display’, serif;
+font-size: 64px;
+font-weight: 900;
+color: var(–sepia);
+line-height: 1;
+margin: 20px 0 8px;
+}
+.score-label { font-size: 13px; color: rgba(245,237,216,0.5); letter-spacing: 2px; text-transform: uppercase; }
+.recap-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 26px;
+color: var(–parchment);
+margin-bottom: 10px;
+}
+.recap-errors { margin-top: 30px; text-align: left; }
+.recap-errors h4 {
+font-family: ‘Playfair Display’, serif;
+font-size: 16px;
+color: #d47070;
+margin-bottom: 16px;
+border-bottom: 1px solid rgba(139,26,26,0.3);
+padding-bottom: 10px;
+}
+.error-item {
+background: rgba(139,26,26,0.07);
+border: 1px solid rgba(139,26,26,0.2);
+border-radius: 2px;
+padding: 14px 18px;
+margin-bottom: 10px;
+}
+.error-q { font-size: 13px; color: rgba(245,237,216,0.6); margin-bottom: 6px; font-style: italic; }
+.error-your { font-size: 13px; color: #d47070; margin-bottom: 4px; }
+.error-correct { font-size: 13px; color: #7ab87a; }
+.end-actions { display: flex; gap: 14px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(18px); }
+to { opacity: 1; transform: translateY(0); }
+}
+.page.active .hero { animation: fadeUp 0.6s ease both; }
+.page.active .synth-block { animation: fadeUp 0.5s ease both; }
+.page.active .synth-block:nth-child(2) { animation-delay: 0.07s; }
+.page.active .synth-block:nth-child(3) { animation-delay: 0.14s; }
+.page.active .synth-block:nth-child(4) { animation-delay: 0.21s; }
+.page.active .synth-block:nth-child(5) { animation-delay: 0.28s; }
+.page.active .synth-block:nth-child(6) { animation-delay: 0.35s; }
+
+.correct-all-box {
+background: rgba(45,106,45,0.1);
+border: 1px solid rgba(45,106,45,0.3);
+border-radius: 3px;
+padding: 16px 20px;
+margin-top: 14px;
+display: none;
+}
+.correct-all-box.show { display: block; }
+.correct-all-box p { font-size: 13px; color: #7ab87a; line-height: 1.6; }
+.correct-all-box strong { color: #a0d4a0; }
+</style>
+
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE ACCUEIL
+══════════════════════════════════════════ -->
+
+<div id="page-home" class="page active">
+  <div class="hero">
+    <p class="hero-eyebrow">Terminale Générale · Histoire</p>
+    <h1 class="hero-title">Le Monde<br><span>après 1945</span></h1>
+    <p class="hero-subtitle">Reconstruction, Guerre froide & naissance d'un nouvel ordre mondial</p>
+    <div class="hero-divider"></div>
+  </div>
+
+  <div class="synthesis-wrap">
+    <p class="section-label">Synthèse du cours</p>
+
+```
+<div class="synth-block">
+  <h3>I. La refondation de l'économie mondiale (1944–1947)</h3>
+  <ul>
+    <li><strong>Bretton Woods (juillet 1944) :</strong> Création du <em>Gold Exchange Standard</em> — le dollar devient la seule monnaie convertible en or. Les États-Unis, détenant 70 % du stock d'or mondial, imposent leur hégémonie. Institutions créées : le <strong>FMI</strong> (stabilité monétaire) et la <strong>BIRD</strong> (reconstruction).</li>
+    <li><strong>GATT (octobre 1947) :</strong> Libéralisation du commerce mondial : abaissement des droits de douane, interdiction des quotas, fin des privilèges exclusifs (Empire britannique).</li>
+  </ul>
+</div>
+
+<div class="synth-block">
+  <h3>II. Une justice internationale inédite (1945–1948)</h3>
+  <ul>
+    <li><strong>Nuremberg (1945–1946) :</strong> Trois chefs d'accusation : crimes contre la paix, crimes de guerre, et l'innovation majeure — le <strong>crime contre l'humanité</strong>, imprescriptible, qui établit la responsabilité individuelle même en obéissant aux ordres. Condamnés notoires : Göring, Klaus Barbie, Maunl Roper.</li>
+    <li><strong>Tokyo (1946–1948) :</strong> Justice sous tension géopolitique. L'Empereur Hirohito est immunisé par les États-Unis. Certains crimes sont occultés (Unité 731, femmes de réconfort) pour des raisons stratégiques.</li>
+    <li>Innovations du procès de Nuremberg : le droit international des témoignages, la couverture médiatique, le fait de permettre aux films d'être présentés comme preuves.</li>
+  </ul>
+</div>
+
+<div class="synth-block">
+  <h3>III. Le choc moral de 1945</h3>
+  <ul>
+    <li><strong>Séisme moral :</strong> L'humanité découvre qu'elle a engendré une barbarie sans précédent. Les photographies de Lee Miller (Vogue) et les reportages de Life révèlent l'indicible.</li>
+    <li><strong>Hannah Arendt</strong> théorise la <em>banalité du mal</em> : passage d'une barbarie sauvage à une barbarie administrative, industrielle et bureaucratique.</li>
+    <li><strong>Hiroshima (6 août 1945) :</strong> Wilfred Burchett révèle les effets des radiations. Albert Camus, dans Combat, dénonce un <em>meurtre collectif</em> : la civilisation mécanique à son dernier degré de sauvagerie.</li>
+    <li><strong>Violence des vainqueurs :</strong> À l'Est, l'Armée rouge utilise le viol comme arme de guerre (~2 millions de femmes allemandes victimes). À l'Ouest, Mary Louise Roberts met en lumière les crimes des GI's (~3 500 viols recensés, 1944–1945), couverts pour préserver le mythe du libérateur vertueux.</li>
+  </ul>
+</div>
+
+<div class="synth-block">
+  <h3>IV. La création de l'ONU et ses limites</h3>
+  <ul>
+    <li><strong>26 juin 1945 :</strong> La Charte des Nations Unies est signée par 51 États à San Francisco. L'ONU remplace la SDN.</li>
+    <li><strong>Trois organes :</strong> l'Assemblée générale (192 États, 1 pays = 1 voix), le Conseil de sécurité (5 membres permanents avec droit de veto : USA, URSS, Royaume-Uni, France, Chine), et le Secrétariat général (premier SG : Trygve Lie, élu le 1er février 1946).</li>
+    <li><strong>Limites dès 1946 :</strong> Mésentente des Grands et usage systématique du droit de veto paralysent l'organisation. Trygve Lie démissionne, qualifiant son poste de <em>job le plus impossible de la terre</em>.</li>
+  </ul>
+</div>
+
+<div class="synth-block">
+  <h3>V. La Guerre froide et la division du monde (1947)</h3>
+  <ul>
+    <li><strong>Rupture de la Grande Alliance :</strong> En 1947, USA et URSS deviennent rivaux. Le monde se divise en deux blocs.</li>
+    <li><strong>Doctrine Truman :</strong> Politique d'endiguement (containment) du communisme, soutenue par le Plan Marshall (aide financière).</li>
+    <li><strong>Doctrine Jdanov (URSS) :</strong> Réponse soviétique, organisation du camp socialiste contre l'impérialisme américain.</li>
+    <li><strong>Soviétisation de l'Europe de l'Est :</strong> Régimes communistes calqués sur le modèle soviétique. Coup de Prague (février 1948) : les communistes s'emparent du pouvoir en Tchécoslovaquie. Le <strong>Rideau de fer</strong> (expression de Churchill) coupe l'Europe de la Baltique à l'Adriatique.</li>
+    <li><strong>En France :</strong> Fin du Tripartisme (alliance PCF, SFIO, MRP). Paul Ramadier renvoie les ministres communistes en mai 1947.</li>
+  </ul>
+</div>
+
+<div class="synth-block">
+  <h3>VI. La reconstruction de la France et le CNR</h3>
+  <ul>
+    <li><strong>Reconstruction politique :</strong> Le 21 octobre 1945, les Français votent pour une nouvelle Assemblée et rejettent la IIIe République. Naissance de la <strong>IVe République</strong> en 1946 (régime parlementaire).</li>
+    <li><strong>Nouveau droit citoyen :</strong> Droit de vote des femmes (accordé en 1944, exercé en 1945). Droit au travail.</li>
+    <li><strong>Démocratie économique :</strong> Nationalisation des secteurs clés (EDF-GDF, Renault, grandes banques).</li>
+    <li><strong>Sécurité sociale</strong> créée en 1945 (santé, famille, retraite).</li>
+    <li>Acteurs majeurs : le <strong>CNR</strong> et le <strong>GPRF</strong> dirigé par le Général de Gaulle.</li>
+  </ul>
+</div>
+
+<div class="synth-block">
+  <h3>VII. La question palestinienne et la naissance d'Israël</h3>
+  <ul>
+    <li><strong>Projet sioniste :</strong> Création d'un État pour les Juifs en Palestine afin d'échapper à l'antisémitisme. Soutenu par le Royaume-Uni (Déclaration Balfour, 1917).</li>
+    <li><strong>Mandat britannique (1922) :</strong> La SDN confie la Palestine aux Britanniques avec mission de favoriser un <em>foyer national juif</em> tout en préservant les droits arabes.</li>
+    <li><strong>Grande Révolte Arabe (1936–1939) :</strong> Hostilité croissante. Livre Blanc (1939) : le Royaume-Uni limite l'immigration juive, provoquant la colère des sionistes.</li>
+    <li><strong>Plan de partage (1947) :</strong> Le Royaume-Uni, ruiné par la SGM, remet son mandat à l'ONU. Vote du plan de partage en deux États.</li>
+    <li><strong>14 mai 1948 :</strong> David Ben Gourion proclame l'indépendance d'Israël. Cinq pays arabes attaquent immédiatement. Israël gagne et s'agrandit (78 % du territoire). La Cisjordanie est annexée par la Jordanie, Gaza par l'Égypte.</li>
+    <li><strong>La Nakba («Catastrophe») :</strong> Exode et expulsion de 750 000 Palestiniens, symbolisés par la Clé de leurs maisons qu'ils ne retrouveront jamais.</li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <div class="modes-section">
+    <p class="section-label">Choisir un mode d'apprentissage</p>
+    <div class="modes-grid">
+      <div class="mode-card" onclick="goTo('page-flash')">
+        <span class="mode-icon">🃏</span>
+        <div class="mode-title">Flashcards</div>
+        <p class="mode-desc">Clique sur la carte pour révéler la réponse. Idéal pour une révision rapide.</p>
+        <button class="mode-btn">Commencer →</button>
+      </div>
+      <div class="mode-card" onclick="goTo('page-written')">
+        <span class="mode-icon">✍️</span>
+        <div class="mode-title">Réponse écrite</div>
+        <p class="mode-desc">Écris ta réponse et compare avec la correction. Avec note sur 20 et récapitulatif.</p>
+        <button class="mode-btn">Commencer →</button>
+      </div>
+      <div class="mode-card" onclick="goTo('page-qcm')">
+        <span class="mode-icon">☑️</span>
+        <div class="mode-title">QCM</div>
+        <p class="mode-desc">Quatre propositions, une seule bonne réponse. Avec note sur 20 et récapitulatif.</p>
+        <button class="mode-btn">Commencer →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE FLASHCARDS
+══════════════════════════════════════════ -->
+
+<div id="page-flash" class="page">
+  <div class="inner-page">
+    <div class="inner-header">
+      <button class="back-btn" onclick="goTo('page-home')">← Accueil</button>
+      <span class="inner-title">Flashcards</span>
+      <span class="progress-info" id="fc-prog">1 / 20</span>
+    </div>
+    <div class="content-box">
+      <div class="card-counter" id="fc-counter">Question 1 sur 20</div>
+      <div class="flashcard-wrap" onclick="flipCard()">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-label">Question</div>
+            <div class="card-text" id="fc-q">—</div>
+            <div class="card-hint">Cliquez pour révéler la réponse</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-label">Réponse</div>
+            <div class="card-text" id="fc-a">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-nav">
+        <button class="nav-btn" id="fc-prev" onclick="fcNav(-1)" disabled>← Préc.</button>
+        <button class="nav-btn primary" id="fc-next" onclick="fcNav(1)">Suivant →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE ÉCRIT
+══════════════════════════════════════════ -->
+
+<div id="page-written" class="page">
+  <div class="inner-page">
+    <div class="inner-header">
+      <button class="back-btn" onclick="goTo('page-home')">← Accueil</button>
+      <span class="inner-title">Réponse écrite</span>
+      <span class="progress-info" id="wr-prog"></span>
+    </div>
+    <div class="content-box" id="wr-content">
+      <!-- Setup shown first -->
+      <div class="setup-box" id="wr-setup">
+        <h2>Mode Réponse Écrite</h2>
+        <p>Tu vas répondre aux 20 questions par écrit.<br>Choisis quand tu souhaites voir les corrections :</p>
+        <div class="choice-btns">
+          <button class="choice-btn" id="wr-opt-instant" onclick="selectWrMode('instant')">✅ Correction immédiate<br><small style="font-size:11px;opacity:0.6">Après chaque réponse</small></button>
+          <button class="choice-btn" id="wr-opt-end" onclick="selectWrMode('end')">📋 Correction à la fin<br><small style="font-size:11px;opacity:0.6">Récapitulatif complet</small></button>
+        </div>
+        <br>
+        <button class="start-btn" id="wr-start-btn" onclick="startWritten()" disabled>Commencer</button>
+      </div>
+      <!-- Questions shown during quiz -->
+      <div id="wr-quiz" style="display:none"></div>
+      <!-- Recap shown at end -->
+      <div id="wr-recap" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE QCM
+══════════════════════════════════════════ -->
+
+<div id="page-qcm" class="page">
+  <div class="inner-page">
+    <div class="inner-header">
+      <button class="back-btn" onclick="goTo('page-home')">← Accueil</button>
+      <span class="inner-title">QCM</span>
+      <span class="progress-info" id="qcm-prog"></span>
+    </div>
+    <div class="content-box" id="qcm-content">
+      <div class="setup-box" id="qcm-setup">
+        <h2>Mode QCM</h2>
+        <p>Tu vas répondre aux 20 questions sous forme de QCM.<br>Choisis quand tu souhaites voir les corrections :</p>
+        <div class="choice-btns">
+          <button class="choice-btn" id="qcm-opt-instant" onclick="selectQcmMode('instant')">✅ Correction immédiate<br><small style="font-size:11px;opacity:0.6">Après chaque réponse</small></button>
+          <button class="choice-btn" id="qcm-opt-end" onclick="selectQcmMode('end')">📋 Correction à la fin<br><small style="font-size:11px;opacity:0.6">Récapitulatif complet</small></button>
+        </div>
+        <br>
+        <button class="start-btn" id="qcm-start-btn" onclick="startQCM()" disabled>Commencer</button>
+      </div>
+      <div id="qcm-quiz" style="display:none"></div>
+      <div id="qcm-recap" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  DATA — 20 questions identiques pour les 3 modes
+// ══════════════════════════════════════════
+const QA = [
+  {
+    q: "Quel système monétaire est instauré à Bretton Woods en juillet 1944 ?",
+    a: "Le Gold Exchange Standard : le dollar devient la seule monnaie convertible en or. Les États-Unis détiennent 70 % du stock d'or mondial et imposent leur hégémonie monétaire.",
+    opts: [
+      "Le Gold Exchange Standard (dollar convertible en or)",
+      "Le retour à l'étalon-or classique pour toutes les devises",
+      "La création d'une monnaie mondiale unique appelée Bancor",
+      "Un système de taux de change flottants entre nations"
+    ],
+    correct: 0
+  },
+  {
+    q: "Quelles deux institutions sont créées lors des accords de Bretton Woods ?",
+    a: "Le FMI (Fonds Monétaire International, pour la stabilité monétaire) et la BIRD (Banque Internationale pour la Reconstruction et le Développement).",
+    opts: [
+      "La FED et la Banque centrale européenne",
+      "Le FMI et la BIRD",
+      "L'ONU et l'OTAN",
+      "Le GATT et l'UNESCO"
+    ],
+    correct: 1
+  },
+  {
+    q: "Qu'est-ce que le GATT (octobre 1947) et quel en est le principe fondamental ?",
+    a: "Le GATT (General Agreement on Tariffs and Trade) est un accord commercial fondé sur le libre-échange comme facteur de paix mondiale. Il abaisse les droits de douane, interdit les quotas et met fin aux privilèges exclusifs (comme ceux de l'Empire britannique).",
+    opts: [
+      "Un traité militaire contre l'URSS fondé sur la dissuasion nucléaire",
+      "Un accord de libre-échange abaissant droits de douane et quotas",
+      "Une organisation humanitaire pour la reconstruction de l'Europe",
+      "Un plan américain d'aide financière aux pays dévastés"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quelle est l'innovation juridique majeure du procès de Nuremberg (1945–1946) ?",
+    a: "La création du concept de crime contre l'humanité, imprescriptible, qui établit que l'individu est responsable devant l'humanité même s'il obéit aux ordres de son État.",
+    opts: [
+      "La création du droit international humanitaire pour les réfugiés",
+      "La création du crime contre l'humanité, imprescriptible",
+      "L'interdiction des armes de destruction massive",
+      "L'établissement d'une cour pénale permanente"
+    ],
+    correct: 1
+  },
+  {
+    q: "Pourquoi le procès de Tokyo bénéficie-t-il d'une moindre légitimité que celui de Nuremberg ?",
+    a: "Parce que l'immunité est accordée à l'Empereur Hirohito par les États-Unis pour des raisons stratégiques. Certains crimes sont occultés, comme les expérimentations de l'Unité 731 et le sort des femmes de réconfort. De plus, les bombes atomiques ne sont pas jugées.",
+    opts: [
+      "Parce que le Japon n'avait commis aucun crime de guerre documenté",
+      "Parce que l'Empereur Hirohito est immunisé et certains crimes occultés pour raisons stratégiques",
+      "Parce que le procès s'est tenu avant la fin officielle de la guerre",
+      "Parce que les juges étaient tous des accusés reconvertis"
+    ],
+    correct: 1
+  },
+  {
+    q: "Qu'est-ce que la « banalité du mal » selon Hannah Arendt ?",
+    a: "C'est le passage d'une barbarie sauvage à une barbarie administrative, industrielle et bureaucratique. Le mal n'est pas le fait de monstres mais de fonctionnaires ordinaires obéissant à un système.",
+    opts: [
+      "L'idée que la violence est naturellement présente dans toute société",
+      "Le passage d'une barbarie sauvage à une barbarie administrative et bureaucratique",
+      "La thèse selon laquelle les crimes nazis étaient isolés et exceptionnels",
+      "La banalisation de la violence dans les médias d'après-guerre"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quelle est la réaction d'Albert Camus à Hiroshima (6 août 1945) ?",
+    a: "Dans Combat, il dénonce une science qui se consacre au meurtre collectif, affirmant que la civilisation mécanique vient de parvenir à son dernier degré de sauvagerie.",
+    opts: [
+      "Il salue la fin rapide de la guerre et la victoire alliée",
+      "Il dénonce dans Combat un meurtre collectif et la civilisation à son degré ultime de sauvagerie",
+      "Il propose la création d'une commission internationale sur le nucléaire",
+      "Il publie un roman allégorique sur la reconstruction européenne"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quand et par qui la Charte des Nations Unies est-elle signée ?",
+    a: "Le 26 juin 1945, à San Francisco, par 51 États fondateurs.",
+    opts: [
+      "Le 8 mai 1945 à Berlin par les 4 puissances alliées",
+      "Le 26 juin 1945 à San Francisco par 51 États",
+      "Le 1er janvier 1946 à New York par 30 États",
+      "Le 10 décembre 1948 à Paris lors de la Déclaration universelle des droits de l'homme"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quels sont les 5 membres permanents du Conseil de sécurité de l'ONU ?",
+    a: "Les États-Unis, l'URSS, le Royaume-Uni, la France et la Chine. Ils détiennent un droit de veto leur permettant de bloquer toute décision.",
+    opts: [
+      "USA, URSS, Royaume-Uni, France, Allemagne",
+      "USA, URSS, Royaume-Uni, France, Chine",
+      "USA, URSS, France, Italie, Japon",
+      "USA, URSS, Royaume-Uni, Canada, Australie"
+    ],
+    correct: 1
+  },
+  {
+    q: "Qui est le premier Secrétaire général de l'ONU et pourquoi démissionne-t-il ?",
+    a: "Le Norvégien Trygve Lie, élu le 1er février 1946. Il démissionne car pris en étau entre l'hostilité soviétique et les soupçons américains de sympathie communiste. Il qualifie son poste de job le plus impossible de la terre.",
+    opts: [
+      "Dag Hammarskjöld, mort dans un crash aérien en mission de paix",
+      "Trygve Lie, écartelé entre USA et URSS, qualifie son poste d'impossible",
+      "Kofi Annan, démissionnaire après le scandale pétrole contre nourriture",
+      "Kurt Waldheim, élu en 1946 avant d'être écarté pour passé nazi"
+    ],
+    correct: 1
+  },
+  {
+    q: "En quoi consiste la Doctrine Truman (1947) ?",
+    a: "C'est une politique d'endiguement (containment) du communisme, soutenue par une aide financière massive appelée le Plan Marshall.",
+    opts: [
+      "Une doctrine d'isolationnisme américain refusant toute intervention extérieure",
+      "Une politique d'endiguement du communisme soutenue par le Plan Marshall",
+      "Un traité d'alliance militaire signé entre USA et Europe occidentale",
+      "Un programme de reconstruction nucléaire pour rivaliser avec l'URSS"
+    ],
+    correct: 1
+  },
+  {
+    q: "Qu'est-ce que le Rideau de fer et qui a inventé cette expression ?",
+    a: "C'est l'expression de Winston Churchill désignant la frontière idéologique et physique qui coupe l'Europe en deux, de la mer Baltique à la mer Adriatique.",
+    opts: [
+      "Une fortification militaire construite par l'URSS le long de ses frontières",
+      "L'expression de Churchill désignant la frontière coupant l'Europe en deux",
+      "Le mur de Berlin construit en 1961 pour diviser la ville",
+      "Un réseau de renseignement soviétique infiltré en Europe de l'Ouest"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quel événement symbolise la soviétisation de l'Europe de l'Est en février 1948 ?",
+    a: "Le Coup de Prague : les communistes s'emparent de tout le pouvoir en Tchécoslovaquie. C'est le symbole de la mainmise soviétique sur l'Europe de l'Est.",
+    opts: [
+      "La création de la République Démocratique Allemande en octobre 1949",
+      "Le Coup de Prague : les communistes prennent tout le pouvoir en Tchécoslovaquie",
+      "L'entrée des troupes soviétiques à Budapest en novembre 1956",
+      "La signature du Pacte de Varsovie en mai 1955"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quelles réformes sociales majeures sont mises en place à la Libération en France ?",
+    a: "Le droit de vote des femmes (accordé en 1944, exercé en 1945), le droit au travail, la nationalisation des secteurs clés (EDF-GDF, Renault, grandes banques), et la création de la Sécurité sociale en 1945.",
+    opts: [
+      "La création du RMI, la réforme Devaquet et la décentralisation",
+      "Droit de vote des femmes, nationalisations, création de la Sécurité sociale",
+      "Le plan Juppé, la semaine des 35h et la loi Veil",
+      "Le retour au bipartisme et la suppression des partis communistes"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quelle République est fondée en France en 1946 et quel est son régime ?",
+    a: "La IVe République, fondée en 1946. C'est un régime parlementaire qui donne le pouvoir aux députés. Les Français avaient voté le 21 octobre 1945 pour une nouvelle Assemblée, rejetant la IIIe République.",
+    opts: [
+      "La Ve République, avec un président à fort pouvoir exécutif",
+      "La IVe République, régime parlementaire où les députés détiennent le pouvoir",
+      "La IIIe République, restaurée après l'armistice de 1945",
+      "Une République provisoire dirigée par de Gaulle sans constitution"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quelle est la Déclaration Balfour (1917) et quel rôle joue-t-elle dans la question palestinienne ?",
+    a: "C'est une déclaration du gouvernement britannique soutenant la création d'un foyer national juif en Palestine. Elle encourage le projet sioniste tout en promettant de préserver les droits des populations arabes, semant les germes du conflit futur.",
+    opts: [
+      "Un accord franco-britannique sur le partage du Moyen-Orient après la Première Guerre",
+      "La déclaration britannique soutenant un foyer national juif en Palestine",
+      "La résolution de l'ONU attribuant 56 % de la Palestine aux Arabes en 1947",
+      "Le traité créant le protectorat français sur la Syrie et le Liban"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quand et par qui l'indépendance d'Israël est-elle proclamée ?",
+    a: "Le 14 mai 1948, par David Ben Gourion. Cinq pays arabes attaquent immédiatement. Israël gagne la guerre et s'agrandit à 78 % du territoire. La Cisjordanie est annexée par la Jordanie, Gaza par l'Égypte.",
+    opts: [
+      "Le 29 novembre 1947, par résolution de l'ONU",
+      "Le 14 mai 1948, par David Ben Gourion après le retrait britannique",
+      "Le 15 mai 1948, lors de la première réunion du Parlement israélien",
+      "Le 1er janvier 1949, après la fin des combats avec les États arabes"
+    ],
+    correct: 1
+  },
+  {
+    q: "Qu'est-ce que la Nakba et quel en est le symbole ?",
+    a: "La Nakba (la Catastrophe en arabe) désigne l'exode et l'expulsion de 750 000 Palestiniens lors de la guerre de 1948. Son symbole est la Clé des maisons que les Palestiniens emportent en fuyant, espérant revenir — des maisons qu'ils ne retrouveront jamais.",
+    opts: [
+      "La défaite des armées arabes face à Israël en 1967 (Guerre des Six Jours)",
+      "L'exode et l'expulsion de 750 000 Palestiniens en 1948, symbolisé par la Clé",
+      "Le massacre de Sabra et Chatila perpétré au Liban en 1982",
+      "La destruction du village de Deir Yassin par des milices sionistes"
+    ],
+    correct: 1
+  },
+  {
+    q: "Qu'est-ce que le Plan Marshall et à quoi répond-il ?",
+    a: "Le Plan Marshall est une aide financière américaine massive pour la reconstruction de l'Europe occidentale. Il répond à la Doctrine Truman et vise à endiguer le communisme en stabilisant économiquement les démocraties européennes.",
+    opts: [
+      "Un plan soviétique d'aide aux pays de l'Est en réponse aux Américains",
+      "Une aide financière américaine pour reconstruire l'Europe et endiguer le communisme",
+      "Un accord militaire entre les États-Unis et l'Europe occidentale",
+      "Un programme d'aide humanitaire de la Croix-Rouge pour les réfugiés"
+    ],
+    correct: 1
+  },
+  {
+    q: "Quel est le rôle du CNR dans la reconstruction de la France après la Libération ?",
+    a: "Le Conseil National de la Résistance (CNR), acteur majeur avec le GPRF dirigé par de Gaulle, est à l'origine du programme de reconstruction de la France sur des bases démocratiques, sociales et économiques nouvelles : nationalisations, Sécurité sociale, droits civiques.",
+    opts: [
+      "Le CNR est un organe consultatif sans pouvoir de décision réelle sur les réformes",
+      "Le CNR est à l'origine des grandes réformes : nationalisations, Sécurité sociale, démocratie sociale",
+      "Le CNR est créé en 1946 par de Gaulle pour rédiger la constitution de la IVe République",
+      "Le CNR supervise uniquement les procès des collaborateurs de Vichy"
+    ],
+    correct: 1
+  }
+];
+
+// ══════════════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════════════
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0, 0);
+
+  if (pageId === 'page-flash') initFlash();
+  if (pageId === 'page-written') resetWritten();
+  if (pageId === 'page-qcm') resetQCM();
+}
+
+// ══════════════════════════════════════════
+//  FLASHCARDS
+// ══════════════════════════════════════════
+let fcIdx = 0;
+function initFlash() {
+  fcIdx = 0;
+  renderFlash();
+}
+function renderFlash() {
+  const q = QA[fcIdx];
+  document.getElementById('fc-q').textContent = q.q;
+  document.getElementById('fc-a').textContent = q.a;
+  document.getElementById('fc-counter').textContent = `Question ${fcIdx+1} sur ${QA.length}`;
+  document.getElementById('fc-prog').textContent = `${fcIdx+1} / ${QA.length}`;
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fc-prev').disabled = fcIdx === 0;
+  document.getElementById('fc-next').textContent = fcIdx === QA.length-1 ? '↩ Recommencer' : 'Suivant →';
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function fcNav(dir) {
+  if (dir === 1 && fcIdx === QA.length-1) { fcIdx = 0; }
+  else { fcIdx = Math.max(0, Math.min(QA.length-1, fcIdx+dir)); }
+  renderFlash();
+}
+
+// ══════════════════════════════════════════
+//  WRITTEN MODE
+// ══════════════════════════════════════════
+let wrMode = null;
+let wrAnswers = [];
+
+function resetWritten() {
+  wrMode = null; wrAnswers = [];
+  document.getElementById('wr-setup').style.display = 'block';
+  document.getElementById('wr-quiz').style.display = 'none';
+  document.getElementById('wr-recap').style.display = 'none';
+  document.getElementById('wr-prog').textContent = '';
+  document.getElementById('wr-opt-instant').classList.remove('selected');
+  document.getElementById('wr-opt-end').classList.remove('selected');
+  document.getElementById('wr-start-btn').disabled = true;
+}
+function selectWrMode(m) {
+  wrMode = m;
+  document.getElementById('wr-opt-instant').classList.toggle('selected', m==='instant');
+  document.getElementById('wr-opt-end').classList.toggle('selected', m==='end');
+  document.getElementById('wr-start-btn').disabled = false;
+}
+function startWritten() {
+  wrAnswers = new Array(QA.length).fill('');
+  document.getElementById('wr-setup').style.display = 'none';
+  document.getElementById('wr-quiz').style.display = 'block';
+  renderWrittenQuiz();
+}
+function renderWrittenQuiz() {
+  const quiz = document.getElementById('wr-quiz');
+  let html = '';
+  QA.forEach((qa, i) => {
+    html += `<div class="question-block" id="wr-block-${i}">
+      <div class="q-number">Question ${i+1} / ${QA.length}</div>
+      <div class="q-text">${qa.q}</div>
+      <textarea class="answer-input" id="wr-inp-${i}" placeholder="Écris ta réponse ici..." oninput="wrAnswers[${i}]=this.value">${wrAnswers[i]}</textarea>
+
+```
+  ${wrMode==='instant' ? `<button class="submit-answer-btn" onclick="checkWrittenOne(${i})">Vérifier →</button>` : ''}
+  <div class="feedback-box" id="wr-fb-${i}"></div>
+  <div class="correct-all-box" id="wr-ca-${i}"></div>
+</div>`;
+```
+
+});
+html += `<div style="text-align:center;margin-top:30px">
+<button class="nav-btn primary" onclick="finishWritten()">Terminer & voir le récap →</button>
+
+  </div>`;
+  quiz.innerHTML = html;
+  document.getElementById('wr-prog').textContent = `Mode: ${wrMode==='instant'?'Correction immédiate':'Correction à la fin'}`;
+}
+function checkWrittenOne(i) {
+  const inp = document.getElementById(`wr-inp-${i}`).value.trim();
+  wrAnswers[i] = inp;
+  const fb = document.getElementById(`wr-fb-${i}`);
+  const ca = document.getElementById(`wr-ca-${i}`);
+  const correct = QA[i].a;
+  if (!inp) { fb.textContent = '⚠ Merci d\'écrire une réponse.'; fb.className='feedback-box wrong show'; return; }
+  fb.className = 'feedback-box show wrong';
+  fb.innerHTML = `❌ Ta réponse a été enregistrée. Compare avec la correction ci-dessous.`;
+  ca.className = 'correct-all-box show';
+  ca.innerHTML = `<p><strong>✅ Réponse attendue :</strong><br>${correct}</p>`;
+  document.getElementById(`wr-inp-${i}`).disabled = true;
+}
+function finishWritten() {
+  document.getElementById('wr-quiz').style.display = 'none';
+  document.getElementById('wr-recap').style.display = 'block';
+  renderWrittenRecap();
+}
+function renderWrittenRecap() {
+  const errors = [];
+  let correct = 0;
+  QA.forEach((qa, i) => {
+    const ans = (wrAnswers[i]||'').trim().toLowerCase();
+    const hasContent = ans.length > 5;
+    // Simple scoring: if answer contains key words from correct answer
+    const keywords = qa.a.toLowerCase().split(/[\s,\.;:]+/).filter(w=>w.length>4);
+    const hits = keywords.filter(k => ans.includes(k)).length;
+    const score = hits / Math.max(keywords.length, 1);
+    if (score >= 0.25 && hasContent) { correct++; }
+    else { errors.push({idx: i, your: wrAnswers[i]||'(pas de réponse)', expected: qa.a}); }
+  });
+  const note = Math.round((correct / QA.length) * 20);
+  const recap = document.getElementById('wr-recap');
+  recap.innerHTML = buildRecap(note, correct, errors, 'written');
+}
+
+// ══════════════════════════════════════════
+//  QCM MODE
+// ══════════════════════════════════════════
+let qcmMode = null;
+let qcmAnswers = [];
+let qcmSubmitted = [];
+
+function resetQCM() {
+qcmMode = null; qcmAnswers = []; qcmSubmitted = [];
+document.getElementById(‘qcm-setup’).style.display = ‘block’;
+document.getElementById(‘qcm-quiz’).style.display = ‘none’;
+document.getElementById(‘qcm-recap’).style.display = ‘none’;
+document.getElementById(‘qcm-prog’).textContent = ‘’;
+document.getElementById(‘qcm-opt-instant’).classList.remove(‘selected’);
+document.getElementById(‘qcm-opt-end’).classList.remove(‘selected’);
+document.getElementById(‘qcm-start-btn’).disabled = true;
+}
+function selectQcmMode(m) {
+qcmMode = m;
+document.getElementById(‘qcm-opt-instant’).classList.toggle(‘selected’, m===‘instant’);
+document.getElementById(‘qcm-opt-end’).classList.toggle(‘selected’, m===‘end’);
+document.getElementById(‘qcm-start-btn’).disabled = false;
+}
+function startQCM() {
+qcmAnswers = new Array(QA.length).fill(null);
+qcmSubmitted = new Array(QA.length).fill(false);
+document.getElementById(‘qcm-setup’).style.display = ‘none’;
+document.getElementById(‘qcm-quiz’).style.display = ‘block’;
+renderQCMQuiz();
+}
+function renderQCMQuiz() {
+const quiz = document.getElementById(‘qcm-quiz’);
+const letters = [‘A’,‘B’,‘C’,‘D’];
+let html = ‘’;
+QA.forEach((qa, i) => {
+html += `<div class="question-block" id="qcm-block-${i}"> <div class="q-number">Question ${i+1} / ${QA.length}</div> <div class="q-text">${qa.q}</div> <div class="qcm-options" id="qcm-opts-${i}">`;
+qa.opts.forEach((opt, j) => {
+html += `<button class="qcm-option" id="qcm-opt-${i}-${j}" onclick="selectQCMAnswer(${i},${j})"> <span class="opt-letter">${letters[j]}</span> <span>${opt}</span> </button>`;
+});
+html += `</div> ${qcmMode==='instant' ? `<button class="submit-answer-btn" id="qcm-sub-${i}" onclick="checkQCMOne(${i})" disabled>Valider →</button>` : ''} <div class="feedback-box" id="qcm-fb-${i}"></div> </div>`;
+});
+html += `<div style="text-align:center;margin-top:30px">
+<button class="nav-btn primary" onclick="finishQCM()">Terminer & voir le récap →</button>
+
+  </div>`;
+  quiz.innerHTML = html;
+  document.getElementById('qcm-prog').textContent = `Mode: ${qcmMode==='instant'?'Correction immédiate':'Correction à la fin'}`;
+}
+function selectQCMAnswer(qi, oi) {
+  if (qcmSubmitted[qi]) return;
+  qcmAnswers[qi] = oi;
+  const letters = ['A','B','C','D'];
+  QA[qi].opts.forEach((_, j) => {
+    const btn = document.getElementById(`qcm-opt-${qi}-${j}`);
+    btn.className = 'qcm-option' + (j===oi ? ' selected-correct' : '');
+    // just highlight selected without color judgment yet
+    btn.className = 'qcm-option' + (j===oi ? ' selected-active' : '');
+  });
+  // Override — just show which is selected (gold border)
+  QA[qi].opts.forEach((_, j) => {
+    const btn = document.getElementById(`qcm-opt-${qi}-${j}`);
+    if (j===oi) { btn.style.borderColor='var(--sepia)'; btn.style.background='rgba(181,146,76,0.1)'; }
+    else { btn.style.borderColor=''; btn.style.background=''; }
+  });
+  if (qcmMode==='instant') {
+    const subBtn = document.getElementById(`qcm-sub-${qi}`);
+    if (subBtn) subBtn.disabled = false;
+  }
+}
+function checkQCMOne(qi) {
+  if (qcmSubmitted[qi]) return;
+  qcmSubmitted[qi] = true;
+  const chosen = qcmAnswers[qi];
+  const correct = QA[qi].correct;
+  const fb = document.getElementById(`qcm-fb-${qi}`);
+  QA[qi].opts.forEach((_, j) => {
+    const btn = document.getElementById(`qcm-opt-${qi}-${j}`);
+    btn.style.borderColor=''; btn.style.background='';
+    if (j === correct) btn.className = 'qcm-option selected-correct disabled';
+    else if (j === chosen && j !== correct) btn.className = 'qcm-option selected-wrong disabled';
+    else btn.className = 'qcm-option disabled';
+  });
+  if (chosen === correct) {
+    fb.className = 'feedback-box correct show';
+    fb.textContent = '✅ Bonne réponse !';
+  } else {
+    fb.className = 'feedback-box wrong show';
+    fb.innerHTML = `❌ Mauvaise réponse. La bonne réponse est : <strong>${QA[qi].opts[correct]}</strong>`;
+  }
+  const subBtn = document.getElementById(`qcm-sub-${qi}`);
+  if (subBtn) subBtn.disabled = true;
+}
+function finishQCM() {
+  // reveal all if end mode
+  if (qcmMode === 'end') {
+    QA.forEach((_, qi) => {
+      if (qcmAnswers[qi] !== null && !qcmSubmitted[qi]) {
+        checkQCMOne(qi);
+      }
+    });
+  }
+  document.getElementById('qcm-quiz').style.display = 'none';
+  document.getElementById('qcm-recap').style.display = 'block';
+  renderQCMRecap();
+}
+function renderQCMRecap() {
+  const errors = [];
+  let correct = 0;
+  QA.forEach((qa, i) => {
+    if (qcmAnswers[i] === qa.correct) { correct++; }
+    else { errors.push({idx: i, your: qcmAnswers[i]!==null ? qa.opts[qcmAnswers[i]] : '(aucune réponse)', expected: qa.opts[qa.correct]}); }
+  });
+  const note = Math.round((correct / QA.length) * 20);
+  document.getElementById('qcm-recap').innerHTML = buildRecap(note, correct, errors, 'qcm');
+}
+
+// ══════════════════════════════════════════
+//  RECAP BUILDER (shared)
+// ══════════════════════════════════════════
+function buildRecap(note, correct, errors, mode) {
+const emoji = note >= 16 ? ‘🏆’ : note >= 12 ? ‘✅’ : note >= 8 ? ‘⚠️’ : ‘📖’;
+const msg = note >= 16 ? ‘Excellent travail !’ : note >= 12 ? ‘Bon résultat !’ : note >= 8 ? ‘Peut mieux faire.’ : ‘Reprends le cours !’;
+const errorHTML = errors.length === 0
+? `<p style="color:#7ab87a;text-align:center;margin-top:20px;font-family:'Playfair Display',serif;font-size:18px">🎉 Aucune erreur — parfait !</p>`
+: `<div class="recap-errors"> <h4>Erreurs à revoir (${errors.length}) :</h4> ${errors.map(e => `<div class="error-item">
+<div class="error-q">❓ ${QA[e.idx].q}</div>
+<div class="error-your">✗ Ta réponse : ${e.your||’—’}</div>
+<div class="error-correct">✓ Réponse attendue : ${e.expected}</div>
+</div>`).join('')} </div>`;
+
+return `<div class="recap-box">
+<div style="font-size:40px">${emoji}</div>
+<div class="score-label" style="margin-top:12px">Résultat final</div>
+<div class="score-display">${note}<span style="font-size:32px;opacity:0.5">/20</span></div>
+<div class="recap-title">${msg}</div>
+<p style="font-size:13px;color:rgba(245,237,216,0.5);margin-top:6px">${correct} bonne${correct>1?‘s’:’’} réponse${correct>1?‘s’:’’} sur ${QA.length}</p>
+${errorHTML}
+<div class="end-actions">
+<button class="nav-btn" onclick="goTo('page-home')">← Retour à l’accueil</button>
+<button class="nav-btn primary" onclick="goTo('page-${mode}')">↩ Recommencer</button>
+</div>
+
+  </div>`;
+}
+</script>
+</body>
+</html>
